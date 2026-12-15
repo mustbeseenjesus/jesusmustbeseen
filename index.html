@@ -163,10 +163,13 @@ html[data-theme="dark"] .why-icon{background:#3a2a22}
   -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M7 6.5 L57 6.5 C67 6.5 69 0 79 0 L91 0 Q100 0 100 9 L100 91 Q100 100 91 100 L9 100 Q0 100 0 91 L0 13.5 Q0 6.5 7 6.5 Z' fill='%23000'/%3E%3C/svg%3E");
   mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M7 6.5 L57 6.5 C67 6.5 69 0 79 0 L91 0 Q100 0 100 9 L100 91 Q100 100 91 100 L9 100 Q0 100 0 91 L0 13.5 Q0 6.5 7 6.5 Z' fill='%23000'/%3E%3C/svg%3E");
   -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.photos-actions{position:relative;z-index:2;display:flex;justify-content:center;gap:24px;flex-wrap:wrap;
+  width:fit-content;max-width:100%;margin:-46px auto 0;padding:18px 30px;background:var(--white);border-radius:999px}
 .explore-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--red);color:#fff;
-  text-decoration:none;text-transform:uppercase;letter-spacing:.18em;font-weight:700;font-size:15px;white-space:nowrap;
-  padding:25px 18px;border-radius:999px;transition:background .25s,transform .25s}
-.explore-btn:hover{background:var(--red-dark,#6d1212);transform:translateY(-2px)}
+  border:1.5px solid var(--red);text-decoration:none;text-transform:uppercase;letter-spacing:.14em;font-weight:700;
+  font-size:16px;white-space:nowrap;padding:24px 34px;border-radius:999px;transition:background .25s,color .25s,transform .25s}
+.explore-btn.outline{background:var(--white);color:var(--red)}
+.explore-btn:hover{background:var(--red-dark,#6d1212);color:#fff;transform:translateY(-2px)}
 .carousel{position:relative;height:620px;max-width:1500px;margin:0 auto}
 .slide{position:absolute;top:50%;left:50%;width:480px;aspect-ratio:4/5;border-radius:26px;overflow:hidden;
   box-shadow:0 30px 70px rgba(40,20,5,.28);transition:transform .65s cubic-bezier(.22,.8,.24,1),opacity .65s}
@@ -380,7 +383,8 @@ footer{background:#1c1c1c;color:#cfc9c2;padding:84px 0 0}
   .photos-col img{border-radius:18px}
   .photos-col-centre{grid-column:1/-1;order:5}
   .photos-col .p-centre{aspect-ratio:1.6}
-  .explore-btn{font-size:13px;padding:19px 14px;white-space:nowrap}
+  .photos-actions{margin-top:18px;padding:0;background:transparent;gap:14px;width:100%}
+  .explore-btn{font-size:13px;padding:19px 14px;white-space:nowrap;width:min(420px,100%)}
   .merch-grid{grid-template-columns:repeat(2,1fr);gap:14px}
   .merch-body{padding:14px 13px 16px}.merch-name{font-size:.98rem}.merch-sub{font-size:.76rem}
   .merch-footer{flex-direction:column;align-items:flex-start;gap:10px}
@@ -540,7 +544,6 @@ footer{background:#1c1c1c;color:#cfc9c2;padding:84px 0 0}
       </div>
       <div class="photos-col photos-col-centre">
         <img class="p-centre" src="assets/photos-bw.webp" alt="Singer with microphone in black and white" loading="lazy">
-        <a class="explore-btn" href="https://drive.google.com/drive/folders/10s2x5nnq37tdt8BvFDYmvM5-G4kwxdOd?usp=sharing" target="_blank" rel="noopener">Explore Gallery <span aria-hidden="true">↗</span></a>
       </div>
       <div class="photos-col">
         <img class="p-tall p-notch" src="assets/photos-pointing.webp" alt="Man on stage pointing to the sky" loading="lazy">
@@ -549,6 +552,10 @@ footer{background:#1c1c1c;color:#cfc9c2;padding:84px 0 0}
         <img class="p-stack-top p-notch" src="assets/scene-praying.webp" alt="Young men praying with hands raised" loading="lazy">
         <img class="p-stack-bottom" src="assets/photos-crowd.webp" alt="Crowd worshipping in front of the stage" loading="lazy">
       </div>
+    </div>
+    <div class="photos-actions fade-in">
+      <a class="explore-btn outline" href="https://drive.google.com/drive/folders/1jo31PtRetZxaWi42xalOIXFp9e3v5NXl" target="_blank" rel="noopener">Explore 1K Walk Gallery <span aria-hidden="true">↗</span></a>
+      <a class="explore-btn" href="https://drive.google.com/drive/folders/10s2x5nnq37tdt8BvFDYmvM5-G4kwxdOd?usp=sharing" target="_blank" rel="noopener">Explore 10K Walk Gallery <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </section>
