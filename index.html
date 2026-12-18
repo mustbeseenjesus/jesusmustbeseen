@@ -269,6 +269,16 @@ html[data-theme="dark"] .reg-card input,html[data-theme="dark"] .reg-card select
 #error-message{color:#661d1d;background:#ffeded;border:1px solid #ff4949}
 #success-message{color:#085229;background:#e7faf0;border:1px solid #13ce66}
 
+.welcome-card{display:none;max-width:520px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:4px;padding:56px 42px;text-align:center;box-shadow:0 24px 60px rgba(60,30,10,.08)}
+.welcome-card.show{display:block;animation:welcomeIn .6s ease both}
+@keyframes welcomeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.welcome-check{width:76px;height:76px;margin:0 auto 26px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 38px rgba(139,26,26,.35)}
+.welcome-check svg{width:36px;height:36px;color:#fff}
+.welcome-card .eyebrow{margin-bottom:14px}
+.welcome-card h3{font-family:'Playfair Display',serif;font-weight:800;font-size:2.2rem;line-height:1.12;margin-bottom:16px}
+.welcome-card p{color:var(--muted);font-size:1.05rem;line-height:1.75;margin-bottom:14px}
+.welcome-card .welcome-line{font-family:'Playfair Display',serif;font-style:italic;font-size:1.25rem;color:var(--red);margin:22px 0 30px}
+
 /* SPONSOR */
 .sponsor{background:var(--paper);text-align:center}
 .sponsor .lede{color:var(--muted);font-size:1.08rem;max-width:780px;margin:26px auto 40px;line-height:1.8}
@@ -834,6 +844,14 @@ footer{background:#1c1c1c;color:#cfc9c2;padding:84px 0 0}
           <input type="hidden" name="locale" value="en">
         </form>
     </div>
+    <div class="welcome-card" id="welcome-card" role="status" aria-live="polite">
+      <div class="welcome-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <div class="eyebrow">Registration Successful</div>
+      <h3 id="welcome-title">Welcome to the Family!</h3>
+      <p>You are now part of the first people who will know about the next walk. Watch your email and phone, we will reach you with the date, venue and everything you need.</p>
+      <div class="welcome-line">&ldquo;Let the world see Jesus through us.&rdquo;</div>
+      <a class="btn" href="#community">Find Your Community &nbsp;&rarr;</a>
+    </div>
   </div>
 </section>
 
@@ -1192,6 +1210,30 @@ footer{background:#1c1c1c;color:#cfc9c2;padding:84px 0 0}
   window.REQUIRED_MULTISELECT_MESSAGE='Please select at least 1 option';
   window.translation={common:{selectedList:'{quantity} list selected',selectedLists:'{quantity} lists selected',selectedOption:'{quantity} selected',selectedOptions:'{quantity} selected'}};
   window.AUTOHIDE=false;
+  /* Welcome card after successful Brevo registration */
+  (function(){
+    var success=document.getElementById('success-message');
+    var card=document.getElementById('welcome-card');
+    var form=document.getElementById('sib-form');
+    if(!success||!card||!form)return;
+    var firstName='';
+    form.addEventListener('submit',function(){
+      var f=document.getElementById('FIRSTNAME');
+      firstName=f?f.value.trim():'';
+    });
+    function showWelcome(){
+      if(card.classList.contains('show'))return;
+      if(firstName)document.getElementById('welcome-title').textContent='Welcome to the Family, '+firstName+'!';
+      var reg=document.querySelector('.reg-card');
+      if(reg)reg.style.display='none';
+      success.style.display='none';
+      card.classList.add('show');
+      card.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    new MutationObserver(function(){
+      if(success.classList.contains('sib-form-message-panel--active'))showWelcome();
+    }).observe(success,{attributes:true,attributeFilter:['class','style']});
+  })();
 })();
 </script>
 <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
