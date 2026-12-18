@@ -255,6 +255,11 @@ html[data-theme="dark"] .reg-card input,html[data-theme="dark"] .reg-card select
 .reg-card input::placeholder{color:#b9c4d6}
 .phone-row{display:grid;grid-template-columns:118px 1fr;gap:8px}
 .phone-row select{background:var(--white)}
+.reg-card .sib-sms-input{display:grid;grid-template-columns:118px 1fr;gap:8px}
+.reg-card .entry__error{display:block;margin:6px 0 0;font-size:12px;letter-spacing:0;text-transform:none;color:#c62828;font-weight:600}
+.reg-card .entry__error:empty{display:none}
+.reg-card .sib-hide-loader-icon{display:none}
+.reg-card .input--hidden{display:none}
 .reg-card .btn{margin-top:30px}
 .sib-form-message-panel{display:none;max-width:520px;margin:0 auto 22px;padding:16px 20px;border-radius:3px;font-size:.95rem;text-align:left}
 #error-message{color:#661d1d;background:#ffeded;border:1px solid #ff4949}
@@ -808,41 +813,22 @@ footer{background:#1c1c1c;color:#cfc9c2;padding:84px 0 0}
 </section>
 
 <section class="register" id="register">
-  <div class="container">
+  <div class="container sib-form-container" id="sib-form-container">
     <div class="eyebrow center fade-in">Join the Movement</div>
     <h2 class="sec-title fade-in">Register to Know About<br>The Next Walk</h2>
     <p class="lede fade-in">Become part of the first people to know about the next walk. Registration is completely free.</p>
     <div id="error-message" class="sib-form-message-panel"><span>Your subscription could not be saved. Please try again.</span></div>
     <div id="success-message" class="sib-form-message-panel"><span>Registration Successful</span></div>
     <div class="reg-card fade-in">
-      <form id="sib-form" method="POST" data-type="subscription"
-        action="https://652d8018.sibforms.com/serve/MUIFAH4V1ARYLeY_tOMeoypB22a96ScJzQTUQ_LM-UpDxXSmEVYzisgB0FXGkSsNixAln99IYHJiQ4W94Wo2MfCy5quJkqx7UtL0hzZc_VRXzKPxkVe1U5UD6mNsHIU6_rH7Vc_u5Znq8LRnlof29eh6mUrgb5qMhVQ-_limGO88YXrzM_LHbcTmSEAR39NTJaHyTVwJcwahE4qlog==">
-        <label for="FIRSTNAME">First Name<span class="req">*</span></label>
-        <input type="text" id="FIRSTNAME" name="FIRSTNAME" maxlength="200" autocomplete="given-name" placeholder="Your first name" required>
-        <label for="LASTNAME">Last Name<span class="req">*</span></label>
-        <input type="text" id="LASTNAME" name="LASTNAME" maxlength="200" autocomplete="family-name" placeholder="Your last name" required>
-        <label for="SMS">Phone Number<span class="req">*</span></label>
-        <div class="phone-row">
-          <select name="SMS__COUNTRY_CODE" aria-label="Country code" required>
-            <option value="+234" selected>🇳🇬 +234</option>
-            <option value="+1">+1 US</option>
-            <option value="+44">+44 GB</option>
-            <option value="+61">+61 AU</option>
-            <option value="+49">+49 DE</option>
-            <option value="+33">+33 FR</option>
-            <option value="+91">+91 IN</option>
-            <option value="+27">+27 ZA</option>
-            <option value="+233">+233 GH</option>
-            <option value="+254">+254 KE</option>
-          </select>
-          <input type="tel" id="SMS" name="SMS" autocomplete="tel" placeholder="SMS" required>
-        </div>
-        <label for="EMAIL">Email<span class="req">*</span></label>
-        <input type="email" id="EMAIL" name="EMAIL" autocomplete="email" placeholder="you@example.com" required>
-        <button class="btn" type="submit">Register Now — It’s Free</button>
-        <input type="text" name="email_address_check" value="" class="input--hidden" style="display:none" tabindex="-1" autocomplete="off">
-        <input type="hidden" name="locale" value="en">
-      </form>
+      <form id="sib-form" method="POST" action="https://652d8018.sibforms.com/serve/MUIFAH4V1ARYLeY_tOMeoypB22a96ScJzQTUQ_LM-UpDxXSmEVYzisgB0FXGkSsNixAln99IYHJiQ4W94Wo2MfCy5quJkqx7UtL0hzZc_VRXzKPxkVe1U5UD6mNsHIU6_rH7Vc_u5Znq8LRnlof29eh6mUrgb5qMhVQ-_limGO88YXrzM_LHbcTmSEAR39NTJaHyTVwJcwahE4qlog==" data-type="subscription">
+          <div style="padding:8px 0"><div class="sib-input sib-form-block"><div class="form__entry entry_block"><div class="form__label-row"><label class="entry__label" for="FIRSTNAME" data-required="*">First Name</label><div class="entry__field"><input class="input" maxlength="200" type="text" id="FIRSTNAME" name="FIRSTNAME" autocomplete="off" placeholder="Your first name" data-required="true" required/></div></div><label class="entry__error entry__error--primary"></label></div></div></div>
+          <div style="padding:8px 0"><div class="sib-input sib-form-block"><div class="form__entry entry_block"><div class="form__label-row"><label class="entry__label" for="LASTNAME" data-required="*">Last Name</label><div class="entry__field"><input class="input" maxlength="200" type="text" id="LASTNAME" name="LASTNAME" autocomplete="off" placeholder="Your last name" data-required="true" required/></div></div><label class="entry__error entry__error--primary"></label></div></div></div>
+          <div style="padding:8px 0"><div class="sib-sms-field sib-form-block"><div class="form__entry entry_block"><div class="form__label-row"><label class="entry__label" for="SMS" data-required="*">Phone Number</label><div class="sib-sms-input-wrapper" style="direction:ltr"><div class="sib-sms-input" data-placeholder="SMS" data-required="true" data-country-code="NG" data-value="" data-attributename="SMS"><div class="entry__field"><select class="input" name="SMS__COUNTRY_CODE" data-required="true"><option value="+234" selected>+234 NG</option><option value="+1">+1 US</option><option value="+44">+44 GB</option><option value="+61">+61 AU</option><option value="+49">+49 DE</option><option value="+33">+33 FR</option><option value="+91">+91 IN</option><option value="+27">+27 ZA</option><option value="+233">+233 GH</option><option value="+254">+254 KE</option></select></div><div class="entry__field" style="width:100%"><input type="tel" class="input" id="SMS" name="SMS" autocomplete="off" placeholder="08012345678" data-required="true" required/></div></div></div></div><label class="entry__error entry__error--primary"></label><label class="entry__error entry__error--secondary"></label></div></div></div>
+          <div style="padding:8px 0"><div class="sib-input sib-form-block"><div class="form__entry entry_block"><div class="form__label-row"><label class="entry__label" for="EMAIL" data-required="*">Email</label><div class="entry__field"><input class="input" type="email" id="EMAIL" name="EMAIL" autocomplete="off" placeholder="you@example.com" data-required="true" required/></div></div><label class="entry__error entry__error--primary"></label></div></div></div>
+          <div style="padding:8px 0"><div class="sib-form-block" style="text-align:left"><button class="btn sib-form-block__button sib-form-block__button-with-loader" form="sib-form" type="submit"><svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512"><path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z"/></svg>Register Now &mdash; It&rsquo;s Free</button></div></div>
+          <input type="text" name="email_address_check" value="" class="input--hidden">
+          <input type="hidden" name="locale" value="en">
+        </form>
     </div>
   </div>
 </section>
