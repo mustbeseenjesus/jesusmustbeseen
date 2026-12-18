@@ -255,7 +255,9 @@ html[data-theme="dark"] .reg-card input,html[data-theme="dark"] .reg-card select
 .reg-card input::placeholder{color:#b9c4d6}
 .phone-row{display:grid;grid-template-columns:118px 1fr;gap:8px}
 .phone-row select{background:var(--white)}
-.reg-card .sib-sms-input{display:grid;grid-template-columns:152px 1fr;gap:8px}
+.reg-card .sib-sms-input{display:grid!important;grid-template-columns:152px minmax(0,1fr)!important;gap:10px;width:100%}
+.reg-card .sib-sms-input .entry__field{min-width:0;width:auto!important}
+.reg-card .sib-sms-input select,.reg-card .sib-sms-input input{width:100%!important;box-sizing:border-box}
 .reg-card .sib-sms-input select{padding:0 8px;font-size:.95rem}
 .reg-card .form__entry{position:relative}
 .reg-card .entry__error{display:block!important;position:static!important;clear:both;margin:8px 0 0;line-height:1.4;font-size:12px;letter-spacing:0;text-transform:none;color:#c62828;font-weight:600}
